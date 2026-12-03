@@ -24,7 +24,7 @@
 <title>Mosaico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Economica:ital,wght@0,400;0,700;1,400;1,700&family=Oswald:wght@200..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Inter:wght@100..900&display=swap">
 <script>
 /* The page follows the viewer's theme: claude.ai's data-theme, else the system preference, until the person chooses in
    the page's switch (dark or light, kept in localStorage under the key in stand-ins/next-themes.tsx); a choice wins over
@@ -57,12 +57,12 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --loader-bg: #150d25; --loader-ink: #e9e2f5; } }
 :root[data-theme="dark"] { --loader-bg: #150d25; --loader-ink: #e9e2f5; }
 html { background: var(--loader-bg); }
-body { margin: 0; min-height: 100vh; background: var(--loader-bg); color: var(--loader-ink); font-family: Roboto, system-ui, sans-serif; }
+body { margin: 0; min-height: 100vh; background: var(--loader-bg); color: var(--loader-ink); font-family: Inter, system-ui, sans-serif; }
 .mosaico-loader-note { max-width: 36rem; margin: 0 auto; padding: 4rem 16px; text-align: center; line-height: 1.5; }
 .mosaico-loader-note strong { display: block; margin-bottom: 0.5rem; font-size: 1.125rem; }
 </style>
 </head>
-<body class="mos-backdrop min-h-screen">
+<body class="mos-prose mos-backdrop min-h-screen">
 <div id="mosaico-root"><p class="mosaico-loader-note" id="mosaico-loading">Loading Mosaico&hellip;</p></div>
 <script>
 /* Says what failed, in words. The page script replaces this state itself when it starts. */
@@ -81,6 +81,10 @@ function mosaicoLoadFailed(what) {
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script>
+/* The connector this page calls: the one its capabilities file declares. The page script reads it. */
+window.MOSAICO_CONNECTOR_SERVER = 'mosaico';
+</script>
 <script>
 /* The page script: the newest release of mosaico-page within major version 1.
    A new release reaches this page without republishing it (ADR-0022 amendment, 16 November 2026). Only Mosaico's
