@@ -3,7 +3,7 @@
 
 Mosaico owns the acting session (it has no timer), who the calls run as and every refusal (ADR-0005). The skills only say how to read
 Mosaico's answers in plain language. These checks pin that both packages name the tools, quote Mosaico's sentences word for word, stop
-an Outreach run on the acting refusal (no retry, no way round), stop the task and tell the person after the "session ended" refusal
+the task and tell the person after the "session ended" refusal
 (no repeat, no carrying on as the operator), say the session copies the member exactly, say that installing
 a Methodology component needs a subscription (no approve, no publish, no catalogue: server release 20261019d), and add no Mosaico server, address or token to the plugin (Do-not item 1).
 
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CLAUDE = ROOT / "plugins" / "mosaico-claude"
 CODEX = ROOT / "plugins" / "mosaico-codex"
 VERSION = "0.9.23"  # the README entry these checks read (install_methodology_component)
-CURRENT = "0.16.3"  # the manifests
+CURRENT = "0.17.0"  # the manifests
 PREVIOUS = "0.9.22"
 
 OPERATOR_ONLY = "Outreach and incident tools are not available while your connector is acting as a member of another organisation. End the session first."
@@ -57,17 +57,6 @@ ARGUMENTS = {
     "assign_person_to_flow": ("features/core-integration-mcp-claude/server/mcp-flow-person-tools.ts", ("processId", "personId", "assigned")),
     "set_person_task_due_date": ("features/core-integration-mcp-claude/server/mcp-flow-person-tools.ts", ("processId", "personId", "taskId", "dueDate")),
 }
-
-# The skills that make Outreach calls. Each states the thin acting rule in both packages (0.10.0: Mosaico owns the sentences, the skill says stop, report them word for word, never end the session).
-OUTREACH_SKILLS = (
-    "mosaico-outreach",
-    "mosaico-outreach-invite-run",
-    "mosaico-outreach-follow-up-run",
-    "mosaico-outreach-schedule-install",
-    "mosaico-outreach-lead-management",
-    "mosaico-outreach-agent-management",
-)
-
 
 def check(condition: bool, message: str) -> None:
     if not condition:
@@ -156,23 +145,6 @@ def main() -> None:
         check("a tool named in this skill is missing" not in missing and "tell the person to do that" not in missing, f"{package} mosaico skill still tells the person to reconnect for one missing tool")
     check("tell the person to disconnect and reconnect" in claude_missing and "If it shows an active subscription and the person's role allows the change" in claude_missing, "Claude mosaico skill lacks the active-subscription, list-out-of-date, reconnect case")
     check("If it shows an active subscription and the person's role allows the change" in codex_missing, "Codex mosaico skill lacks the active-subscription, list-out-of-date case")
-    for name in ("mosaico-outreach", "mosaico-outreach-follow-up-run", "mosaico-outreach-invite-run", "mosaico-outreach-schedule-install"):
-        stale = flat(read(CLAUDE / "skills" / name / "SKILL.md"))
-        check(stale.count("If a tool named here is missing: role or no subscription") == 1 and "Claude kept an old tool list" not in stale and "with an active subscription, the list is out of date: reconnect" in stale, f"Claude {name} skill lacks the role-or-subscription note for a missing tool")
-
-    # Outreach: stop on the acting refusal (Mosaico's own sentence, reported word for word) and never end the session. The thin skills hold no copy of
-    # Mosaico's sentences; the application's wording is still checked below with --app-repo.
-    for package, root in (("Claude", CLAUDE), ("Codex", CODEX)):
-        for name in OUTREACH_SKILLS:
-            raw = read(root / "skills" / name / "SKILL.md")
-            words = flat(raw)
-            for needle in (
-                "If a call is refused because the connector is acting as a member of another organisation, or its acting session ended, stop and report Mosaico's sentence word for word",
-                "Never end the acting session yourself",
-            ):
-                check(needle in words, f"{package} {name} lacks the acting rule: {needle}")
-            check("Repeat that same call once" not in words and "carry on as yourself" not in words, f"{package} {name} tells the model to repeat the call or carry on")
-
     if args.app_repo is not None:
         app = args.app_repo.resolve()
         source = lambda relative: read(app / relative)  # noqa: E731
@@ -231,7 +203,7 @@ def main() -> None:
     else:
         suffix = "(pass --app-repo to check the application contract too)"
     print(
-        f"PASS: both packages teach connector acting (tools, no timer, an exact replica of the member, started from the page or chat with start_acting), stop an Outreach run on the acting refusal, "
+        f"PASS: both packages teach connector acting (tools, no timer, an exact replica of the member, started from the page or chat with start_acting), "
         f"stop the task after the session-ended refusal, say installing a component needs a subscription, teach install_methodology_component, "
         f"the people tools, carry the reconnect note, bundle no Mosaico server, and are at {CURRENT} {suffix}."
     )

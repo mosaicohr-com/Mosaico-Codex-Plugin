@@ -18,7 +18,7 @@ customer data and deployment configuration are not distributed here.
 Add the Git marketplace and install the plugin:
 
 ```bash
-codex plugin marketplace add mosaicohr-com/Mosaico-Codex-Plugin
+codex plugin marketplace add mosaicohr-com/mosaico-plugins
 codex plugin add mosaico@mosaico
 ```
 
@@ -32,7 +32,7 @@ Mosaico account when Codex asks.
 From Claude Code:
 
 ```text
-/plugin marketplace add mosaicohr-com/Mosaico-Codex-Plugin
+/plugin marketplace add mosaicohr-com/mosaico-plugins
 /plugin install mosaico@mosaico
 ```
 
@@ -53,16 +53,11 @@ Nothing in the plugin needs updating for this. A new tool, such as `get_acting_s
 after the person disconnects and reconnects the Mosaico connector in Claude's connector settings; the
 `mosaico` skill and the Follow-up skill say so when a tool they name is missing.
 
-## Current state (0.16.3)
+## Current state (0.17.0)
 
-Plugin 0.16.3 is the thin plugin (0.10.0), plus the Mosaico page for Claude. Mosaico's Outreach know-how (the order of the work, when a run stops, how to search,
-how to write, the routine texts, times and steps, and the report wording) lives on the Mosaico server and is served to
-the signed-in person's run. The Outreach skills only start the run, do exactly what the step Mosaico returns says, record
-the result, end the run and give Mosaico's report unchanged. What stays in the plugin is what can happen only on the
-person's machine: which connector is used, the acting-session stop, the approved browser scripts and their gate, the
-rule that LinkedIn cookies and sessions are never read or exported, LinkedIn warnings and captchas, the Routines Board
-write and the schedule installer's machine checks. The one Outreach limit is 20 invitation sends per owner per day,
-which Mosaico enforces.
+Plugin 0.17.0 carries the general `mosaico` skill for both packages and, for Claude, the Mosaico page and the skill that
+installs it. Outreach (its skills, the LinkedIn browser scripts, the gate hook and the Routines Board) was removed in 0.17.0.
+Every Mosaico call goes through the person's own Mosaico connector.
 
 ## The Mosaico page (Claude only)
 
@@ -74,100 +69,15 @@ name. The Codex package cannot publish pages and does not get the page or the sk
 
 The page's background video is not shipped: its address points at a file in Mosaico's own artifact, so a copy keeps the static background.
 
-## Outreach workflows
-
-Use `$mosaico:mosaico-outreach` in Codex or `/mosaico:mosaico-outreach` in Claude Code to choose an action.
-
-- **Send invitations** sends the approved invitations, checks connections and writes or rewrites invitation drafts as Mosaico
-  orders. **Follow-up** reads threads, writes follow-up drafts only, sends approved follow-ups and makes the repairs Mosaico
-  lists. **Withdraw stale invitations** withdraws what Mosaico lists. **Load leads** loads the Leads a member was given;
-  it finds none on LinkedIn. Agents and Leads have their own management skills.
-- The schedule installer (Claude) reads `outreach_get_routine_setup`, saves each routine's text, name and default schedule
-  exactly as Mosaico returns them, records each with `outreach_record_routine_schedule` and the `catalogueVersion`, and offers
-  to remove a routine Mosaico retired. It publishes the person's Routines Board once. Before installing it checks that a
-  production Mosaico connector is connected, that no non-production Mosaico server is configured, that
-  `~/.claude/settings.json` allows the three browser tools scheduled sessions need (`mcp__Claude_Browser__javascript_tool`,
-  `mcp__Claude_Browser__computer` and `mcp__Claude_Browser__browser_batch`) and that no stale `mosaico-outreach-*` skill copies
-  or old Codex automations exist. Codex installs no routine: every routine needs the approved captures, which only
-  Claude's built-in browser pane can run.
-- A saved schedule holds only the text Mosaico returned, which names the skill and its routine section, so the procedure is
-  always the one Mosaico serves. A run on a plugin or server that does not match stops and says both must be updated.
-- The colleague check and the other approved scripts under `browser/` are unchanged; the gate still refuses any other script
-  that touches LinkedIn or a credential store.
-
-## Set up a second person
-
-A colleague sets up her own schedules on her own Mac:
-
-1. Install the Claude desktop app on her Mac, with the Mosaico plugin from the marketplace, version 0.6.1
-   or later.
-2. In her own Claude, connect the Mosaico connector for `https://app.mosaico.one` in Claude's connectors
-   (not `/mcp`) and sign it in as her own Mosaico account. The plugin brings no Mosaico server, so nothing
-   works until she does. She must be an active member of the organisation; an Owner or Admin can check in
-   Outreach, Agent tab.
-3. Sign in to her own LinkedIn inside Claude's built-in browser pane.
-4. Put the three allow rules in her own `~/.claude/settings.json`:
-
-   ```json
-   {
-     "permissions": {
-       "allow": [
-         "mcp__Claude_Browser__javascript_tool",
-         "mcp__Claude_Browser__computer",
-         "mcp__Claude_Browser__browser_batch"
-       ]
-     }
-   }
-   ```
-
-5. Register her LinkedIn profile in Mosaico Outreach, Agent tab, "LinkedIn profile". The installer checks
-   it with `outreach_start_run` (intent `inspect_day`); if Mosaico answers
-   `linkedin_identity_not_registered`, register the profile there, or have an Owner do it, and check again.
-6. Run the schedule installer. It installs her Send invitations, Follow-up, Withdraw stale invitations and Routines report schedules and her own Routines Board (and retires an older Sync data task), and Load leads (which loads the Leads she
-   is given into her Agents), and deletes the old Source leads tasks.
-
-Each person's Send invitations, Follow-up and Withdraw stale invitations schedules run on that person's own Mac, in that person's own pane, and sends only
-from that person's account. Nobody's run touches another owner's Leads.
-
-## Connection-evidence capability (Claude Code)
-
-The Claude Code package verifies LinkedIn connection status through a browser-side capability instead
-of any cookie or session export:
-
-- `plugins/mosaico-claude/browser/` holds the six approved capture scripts. Each runs inside the
-  signed-in LinkedIn page in Claude's built-in browser pane, calls one fixed LinkedIn endpoint, uses the
-  page's own session and CSRF material without ever returning it, and returns only the fields Mosaico's
-  evidence parser reads (status, relationship state, profile identifier, capture time). Names, headlines
-  and every other field are dropped before anything leaves the page.
-- `plugins/mosaico-claude/browser/linkedin-whoami.js` is the identity script: one call to LinkedIn's "who am I" endpoint that returns only the account's numeric id, URNs and public identifier, which a run passes unchanged as `identityEvidence` to `outreach_start_run`.
-- `plugins/mosaico-claude/browser/linkedin-thread-messages.js` is the thread script: it takes the Lead's public identifier on its first line and the Lead's name on its second (0.9.2), finds the one-to-one conversation with that Lead by LinkedIn's messaging search on the Lead's name (up to 3 pages) and, when that finds nothing, by paging LinkedIn's conversation list (up to 8 pages, about 160 conversations, stopping at the first page that holds it), and returns only the participants' member ids and the messages oldest first, each with its delivery time, sender and text, plus `coverage` (`complete` or `page-limit`), `lookup` (`search`, `list` or `none`), `pagesRead`, `searchPagesRead` and, since 0.9.2, `matchBasis` (`identifier` or `name`), `requestedName` and the matched person's `displayName`. A run passes the output unchanged as `threadEvidence` to `outreach_deposit_conversation`; Mosaico derives each message's direction and time from it. It runs only in Claude's built-in browser pane.
-- Every approved script ends its result with an `integrity` field, `{ algorithm: "fnv1a32", digest }` (0.8.1): FNV-1a 32-bit over the UTF-8 bytes of the canonical JSON (keys sorted, no spaces, object keys whose value is null or undefined omitted at every depth; array items stay) of everything else it returns, computed in the page. The connections script also seals each page. A run passes each output to Mosaico exactly as returned; Mosaico recomputes the digest and refuses an altered copy with `evidence-altered`.
-- `plugins/mosaico-claude/browser/linkedin-sent-invitations.js` is the sent-invitations script (0.8.0): it takes the Lead's public identifier on its first line, reads LinkedIn's Sent invitations list (100 a page, up to five pages) until the Lead is found, and returns only `{ status, signedIn, capturedAt, state, publicIdentifier, invitation, pagesRead }`, where `state` is `found`, `not-found` or `error` and `invitation` is `{ sentTime, inviteeUrn, invitationUrn }` or null. A run passes the output unchanged as `sentInvitationEvidence` to `outreach_mark_message_sent`. The endpoint is not validated against a live account yet (validated: pending). It runs only in Claude's built-in browser pane.
-- `plugins/mosaico-claude/browser/linkedin-salesnav-colleague-connection.js` is the colleague-connection script (0.9.5): it takes the candidate's public identifier on its first line and the colleague's registered public identifier on its second (Mosaico supplies it; the run never chooses it), and asks Sales Navigator's "Connections of" filter whether the candidate is already one of the colleague's connections. It runs only in the signed-in Sales Navigator page (any `https://www.linkedin.com/sales/` page) in Claude's built-in browser pane, calls only LinkedIn's profile query, the filter's typeahead and the lead search, and returns only `{ status, signedIn, capturedAt, state, colleague, candidate, filter, found, resultsTotal, pagesRead, complete, controlTotal, visibility, unreadableRows }` (0.9.11 added the last four; each person as `{ input, salesNavId, memberId }`), where `state` is `ok`, `colleague-not-resolved`, `candidate-not-resolved` or `error`. A run passes the output unchanged as `colleagueConnectionEvidence` to `outreach_save_lead`; Mosaico decides whether to skip the candidate. People are found by numeric member id (decoded from LinkedIn's ids), never by name. `found: false` alone is never proof that two people are not connected: from 0.9.11 the four proof fields let Mosaico decide whether a not-found is a proven negative.
-- Redirect retry (0.9.16): the connection-evidence script asks the profile query once more, with the page's own `/in/<slug>/`, when the
-  first call failed (404, 410, or a 2xx with no usable profile) and the page followed a redirect to a different slug. It never retries a
-  refusal, a rate limit, a server error or a dropped call, never more than once, and never swaps identifiers silently:
-  `requestedIdentifier` stays what the run asked for and `resolvedIdentifier` is what LinkedIn named, so Mosaico can keep the old
-  identifier as an alias.
-- Gone profiles (0.9.17): the connection-evidence script's `status` is the HTTP status of LinkedIn's profile data call, which can answer
-  200 with no profile for an address whose page shows LinkedIn's not-found page, so the application counted a first failure instead of
-  giving up. When no profile was resolved, the data call answered 2xx and the page the run opened is LinkedIn's not-found page (its
-  document title says the page or profile was not found, or its address is `/404`), the script reports `status` 404; a 410 stays 410. A
-  first call's 404 or 410 is also never replaced by a redirect retry that finds no profile either. Only `document.title` and
-  `location.pathname` are read for this. A refusal, a rate limit, a server error or a dropped call is reported as it is. The not-found
-  marker has been tested against a fake page only, not yet against a live LinkedIn page.
-- `plugins/mosaico-claude/hooks/browser-script-gate.py` runs before every browser script call. It allows
-  an approved script word for word (only the values on its leading placeholder lines may change: the first line, for the thread script the second, the Lead's name, and for the colleague-connection script the second, the colleague's identifier), expands a one-line run
-  directive (0.8.4, below) into the approved script, and refuses any other script
-  that names LinkedIn or reads a credential store. It logs nothing and never echoes a script, header,
-  cookie or response.
-- When the capability is unavailable, the skills leave the Lead unverified, report only what the LinkedIn
-  page visibly shows, and stop the step. They never scrape browser storage, profile files, DevTools data
-  or the keychain.
-
-The Codex package ships no such capability, so its Outreach skills do not capture connection evidence.
-
 ## Changelog
+
+### 0.17.0
+
+- Outreach removed: the six `mosaico-outreach*` skills in both packages, the six LinkedIn browser scripts, the
+  browser-script gate hook, the Routines Board page and their tests. Mosaico no longer uses Outreach through the plugin.
+- Repository renamed from `Mosaico-Codex-Plugin` to `mosaico-plugins`, since it holds both the Claude and the Codex plugin.
+  GitHub redirects the old name, so existing installs keep updating.
+- Contact address is `help@mosaico.one`, the same as the Mosaico connector listing.
 
 ### 0.16.3
 
@@ -632,7 +542,7 @@ the delivery block reason `email-required` on `outreach_record_delivery_block`.
   field this release names (`send-refused-twice-this-run`, `no-open-day`, `invite-already-pending`, `email-required`,
   `lead-skipped-this-run`, `movedThisRun`, `movedCount`) exists in the application, and that the skills and this entry name them.
 
-Also shipped in 0.9.20 (mosaicohr-com/Mosaico-Codex-Plugin#49, merged to main as "Unreleased" before this version; skill-only, needs
+Also shipped in 0.9.20 (mosaicohr-com/mosaico-plugins#49, merged to main as "Unreleased" before this version; skill-only, needs
 the Mosaico server release 20261013c or later, which is already live: it carries `changes.nextTouchOn` on `outreach_update_lead` and
 its date refusals `date-invalid`, `date-not-future` and `date-too-far`):
 
