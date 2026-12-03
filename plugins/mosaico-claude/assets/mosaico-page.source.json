@@ -1,20 +1,20 @@
 {
   "repository": "mosaicohr-com/mosaico",
   "branch": "main-v2",
-  "commit": "73c23a91831a4391add8b6f50deb2e60844de5ab",
-  "release": "20261116c",
-  "date": "2026-11-16",
+  "commit": "e8bfe237248abb95d4b8c7beb9220b0cdb3e8060",
+  "release": "20261203a",
+  "date": "2026-12-03",
   "files": {
     "mosaico-page.html": {
       "source": "features/core-shell/artifacts/dist/mosaico.html",
-      "sha256": "b1dc0ee04a25b353e786d694cb50e94d3e3de8515c473ea80a2987ccbd709df5",
-      "bytes": 5923
+      "sha256": "f312c26179a0f58a0ad96e60d29c49fe5238afc1006ee929ce85b40ff7a2f3cb",
+      "bytes": 6033
     },
     "mosaico-page.capabilities.json": {
       "source": "features/core-shell/artifacts/dist/mosaico.capabilities.json",
-      "sha256": "90fc0efbf4ecdaff957dd188fba351df6cdc0c278ef7db28f6c71aea8029447a",
-      "bytes": 2592
+      "sha256": "e9333f3db72162bf69e0c32d73e99053e5b7050aa08dfff10861634d63527ff5",
+      "bytes": 2626
     }
   },
-  "note": "The page is the small loader loading React 18.3.1 from cdnjs and Mosaico's own public npm package mosaico-page from jsDelivr, floating within major version 1 (mosaico-page@1, no integrity value; ADR-0022 amendment of 16 November 2026, design B). At this release jsDelivr resolves @1 to mosaico-page@1.6.31, published by the server repository's release-page run 31 from this commit. The Methodology document conversion is retired: the capabilities list 70 tools, none of the 25 conversion tools; no connector reconnect needed for the page, but people reconnect to drop the retired tools."
+  "note": "Loader from main-v2 e8bfe237 (connector line, current fonts). Capabilities list 71 tools: adds get_usage_view and reseller_get_customer_detail. At this release jsDelivr resolves mosaico-page@1 to 1.6.71."
 }
