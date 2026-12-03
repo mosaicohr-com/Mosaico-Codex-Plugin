@@ -1,4 +1,4 @@
-"""Shared helpers for the Outreach skill tests: where the skills are and how to read them."""
+"""Shared helpers for the skill tests: where the skills are and how to read them."""
 
 from __future__ import annotations
 
@@ -10,21 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 CLAUDE = ROOT / "plugins" / "mosaico-claude"
 CODEX = ROOT / "plugins" / "mosaico-codex"
 PACKAGES = {"Claude": CLAUDE, "Codex": CODEX}
-
-VERSION = "0.16.3"  # the plugin version; the server's OUTREACH_PLUGIN_VERSION is the same
-CATALOGUE_VERSION = "2026-10-30.1"  # the server's OUTREACH_ROUTINE_CATALOGUE_VERSION this plugin expects
-
-HUB = "mosaico-outreach"
-INVITE = "mosaico-outreach-invite-run"
-FOLLOW_UP = "mosaico-outreach-follow-up-run"
-SCHEDULE = "mosaico-outreach-schedule-install"
-AGENTS = "mosaico-outreach-agent-management"
-LEADS = "mosaico-outreach-lead-management"
-OUTREACH_SKILLS = (HUB, INVITE, FOLLOW_UP, SCHEDULE, AGENTS, LEADS)
-
-# The one limit Outreach has, in the one sentence the hub skill says it.
-LIMIT_SENTENCE = "The one limit is 20 invitation sends per owner per day, which Mosaico enforces."
-
 
 def check(condition: bool, message: str) -> None:
     if not condition:

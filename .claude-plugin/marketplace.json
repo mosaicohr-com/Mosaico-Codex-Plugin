@@ -4,7 +4,7 @@
   "description": "Official Mosaico plugin for Claude Code.",
   "owner": {
     "name": "Mosaico Limited",
-    "email": "support@mosaico.one"
+    "email": "help@mosaico.one"
   },
   "plugins": [
     {

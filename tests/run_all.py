@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Run every test script in this folder, one process each, and count the passes.
 
-  python3 tests/run_all.py [--app-repo <mosaico stage-v2 checkout or export>]
+  python3 tests/run_all.py [--app-repo <mosaico stage-v2 checkout>]
 
-With --app-repo (or MOSAICO_APP_REPO) the application-side checks of test_outreach_tool_contract.py run too. Export what it needs without
-checking anything out:  git -C <mosaico-app> archive origin/stage-v2 features/outreach | tar -x -C <dir>
+With --app-repo (or MOSAICO_APP_REPO) the application-side checks of test_connector_acting_skill.py run too.
 Exit 0 only when every script passes.
 """
 
@@ -16,7 +15,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-APP_AWARE = {"test_outreach_tool_contract.py"}
+APP_AWARE = {"test_connector_acting_skill.py"}
 
 
 def main() -> int:
