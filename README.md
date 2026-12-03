@@ -78,6 +78,8 @@ The page's background video is not shipped: its address points at a file in Mosa
 - Repository renamed from `Mosaico-Codex-Plugin` to `mosaico-plugins`, since it holds both the Claude and the Codex plugin.
   GitHub redirects the old name, so existing installs keep updating.
 - Contact address is `help@mosaico.one`, the same as the Mosaico connector listing.
+- Mosaico page refreshed from production (main-v2 e8bfe237): 71 tools, Usage included; the three Outreach tools are gone.
+  Reconnect the Mosaico connector, then run `/mosaico:mosaico-page-install` to update your page.
 
 ### 0.16.3
 
