@@ -53,9 +53,9 @@ Nothing in the plugin needs updating for this. A new tool, such as `get_acting_s
 after the person disconnects and reconnects the Mosaico connector in Claude's connector settings; the
 `mosaico` skill and the Follow-up skill say so when a tool they name is missing.
 
-## Current state (0.16.3)
+## Current state (0.16.5)
 
-Plugin 0.16.3 is the thin plugin (0.10.0), plus the Mosaico page for Claude. Mosaico's Outreach know-how (the order of the work, when a run stops, how to search,
+Plugin 0.16.5 is the thin plugin (0.10.0), plus the Mosaico page for Claude. Mosaico's Outreach know-how (the order of the work, when a run stops, how to search,
 how to write, the routine texts, times and steps, and the report wording) lives on the Mosaico server and is served to
 the signed-in person's run. The Outreach skills only start the run, do exactly what the step Mosaico returns says, record
 the result, end the run and give Mosaico's report unchanged. What stays in the plugin is what can happen only on the
@@ -168,6 +168,24 @@ of any cookie or session export:
 The Codex package ships no such capability, so its Outreach skills do not capture connection evidence.
 
 ## Changelog
+
+### 0.16.5
+
+Pairs with the Mosaico server release 20261204a (`64ebb4f6f` on main-v2, 4 December 2026).
+Page asset change: 0.16.5 ↔ server release 20261204a (mosaico-page@1.6.73, commit 64ebb4f6f).
+
+- The capabilities list 75 tools: adds `get_shared_pages_view`, `shared_page_create`, `shared_page_issue_key` and
+  `shared_page_revoke_key`. The loader is unchanged; `mosaico-page@1` resolves to 1.6.73 at this release.
+- People update the plugin, republish their page with the install skill, and reconnect their Mosaico connector so the new
+  tools appear.
+- The version-pin tests and the page asset test are brought to this release, and the Outreach skills name 0.16.5.
+
+### 0.16.4
+
+Pairs with the Mosaico server release 20261203a (`e8bfe2372` on main-v2, 3 December 2026). Page asset change only.
+
+- The loader is refreshed from main-v2 (connector line, current fonts). The capabilities list 71 tools: adds `get_usage_view`
+  and `reseller_get_customer_detail`. `mosaico-page@1` resolved to 1.6.71 at this release.
 
 ### 0.16.3
 
