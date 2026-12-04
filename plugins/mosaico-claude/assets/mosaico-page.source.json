@@ -1,9 +1,9 @@
 {
   "repository": "mosaicohr-com/mosaico",
   "branch": "main-v2",
-  "commit": "e8bfe237248abb95d4b8c7beb9220b0cdb3e8060",
-  "release": "20261203a",
-  "date": "2026-12-03",
+  "commit": "64ebb4f6fd2087fe69c8cfad8cae9f0eab732d43",
+  "release": "20261204a",
+  "date": "2026-12-04",
   "files": {
     "mosaico-page.html": {
       "source": "features/core-shell/artifacts/dist/mosaico.html",
@@ -16,5 +16,5 @@
       "bytes": 2626
     }
   },
-  "note": "Loader from main-v2 e8bfe237 (connector line, current fonts). Capabilities list 71 tools: adds get_usage_view and reseller_get_customer_detail. At this release jsDelivr resolves mosaico-page@1 to 1.6.71."
+  "note": "Capabilities list 75 tools: adds get_shared_pages_view, shared_page_create, shared_page_issue_key, shared_page_revoke_key. Loader unchanged. jsDelivr resolves mosaico-page@1 to 1.6.73."
 }
