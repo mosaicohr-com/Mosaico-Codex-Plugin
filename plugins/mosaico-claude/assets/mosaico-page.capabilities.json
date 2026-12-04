@@ -76,9 +76,7 @@
           "promote_foundation_library",
           "set_organization_pilot_access",
           "get_shared_pages_view",
-          "shared_page_create",
-          "shared_page_issue_key",
-          "shared_page_revoke_key"
+          "shared_page_create"
         ]
       }
     ]

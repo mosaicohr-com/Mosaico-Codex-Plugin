@@ -12,7 +12,7 @@ from skill_text import CLAUDE, CODEX, ROOT, check, flat, read, skill, words
 ASSETS = CLAUDE / "assets"
 NAME = "mosaico-page-install"
 # Server-only know-how and secrets: none of it may be in the page (phrases from the run guidance, the moved tokens, key shapes).
-# The 75 tools the page was released with (mosaico-page@1.6.73, main-v2 64ebb4f6f): the Methodology conversion tools are gone.
+# The 73 tools the page was released with (mosaico-page@1.6.73, main-v2 e704b546e): the Methodology conversion tools are gone.
 EXPECTED_TOOLS = (
     "get_daily_brief", "get_account_view", "start_acting", "get_acting_status", "stop_acting", "get_teams_analytics_view",
     "reseller_list_customers", "reseller_list_customer_components", "reseller_list_customer_members", "reseller_get_customer_detail",
@@ -28,8 +28,7 @@ EXPECTED_TOOLS = (
     "set_feature_availability", "get_usage_audit_view", "get_integrations_view", "revoke_integration_grant", "get_security_view",
     "get_usage_view", "get_agent_setup_view", "save_agent_setup_methodology", "save_agent_setup_voice_and_tone",
     "get_organizations_console_view", "get_foundation_library_promote_preview", "clean_organization", "incinerate_organization",
-    "promote_foundation_library", "set_organization_pilot_access", "get_shared_pages_view", "shared_page_create", "shared_page_issue_key",
-    "shared_page_revoke_key",
+    "promote_foundation_library", "set_organization_pilot_access", "get_shared_pages_view", "shared_page_create",
 )
 FORBIDDEN = (
     "system message", "pattern list", "agentInstructions", "step.guidance", "draftsToWrite", "sendRun.", "sourcing_plan_empty", "completion.mustContinue",
@@ -43,7 +42,7 @@ def main() -> None:
     page = ASSETS / "mosaico-page.html"
     caps_file = ASSETS / "mosaico-page.capabilities.json"
     source = json.loads(read(ASSETS / "mosaico-page.source.json"))
-    check(re.fullmatch(r"[0-9a-f]{40}", source["commit"]) is not None and source["release"] == "20261204a" and source["date"] == "2026-12-04", "the source record lacks commit, release or date")
+    check(re.fullmatch(r"[0-9a-f]{40}", source["commit"]) is not None and source["release"] == "20261204b" and source["date"] == "2026-12-04", "the source record lacks commit, release or date")
     for name, path in (("mosaico-page.html", page), ("mosaico-page.capabilities.json", caps_file)):
         data = path.read_bytes()
         record = source["files"][name]
@@ -72,9 +71,9 @@ def main() -> None:
     servers = caps["mcp"]["servers"]
     check(len(servers) == 1 and servers[0]["server"] == "mosaico", "the capabilities do not name the one connector 'mosaico'")
     tools = servers[0]["tools"]
-    check(len(tools) == 75 and len(set(tools)) == 75, f"the page should declare 75 distinct tools, not {len(tools)}")
+    check(len(tools) == 73 and len(set(tools)) == 73, f"the page should declare 73 distinct tools, not {len(tools)}")
     check(set(caps) == {"mcp", "assets", "downloads"} and caps["assets"] == {} and caps["downloads"] is True, "the capabilities hold more than mcp, empty assets and downloads")
-    check(sorted(tools) == sorted(EXPECTED_TOOLS), f"the declared tools differ from the 75 the page was released with: {sorted(set(tools) ^ set(EXPECTED_TOOLS))}")
+    check(sorted(tools) == sorted(EXPECTED_TOOLS), f"the declared tools differ from the 73 the page was released with: {sorted(set(tools) ^ set(EXPECTED_TOOLS))}")
     # The page names its read tools in code; the write tools are named by the views it reads, so only the read ones are looked for.
     # The tool names now live in the package, so the loader names none of them; only undeclared names are checked.
     undeclared = set(re.findall(r"\b((?:get|reseller_list)_[a-z_]+_(?:view|brief|customers|components|members))\b", text)) - set(tools)
@@ -99,8 +98,8 @@ def main() -> None:
     for rule in ("outreach_", "routine", "Lead", "step.", "checklist"):
         check(rule not in body, f"the page skill carries Mosaico method text: {rule}")
     readme = read(ROOT / "README.md")
-    check("## The Mosaico page (Claude only)" in readme and "### 0.11.0" in readme and "### 0.16.5" in readme and "does not get the page or the skill" in flat(readme), "the README lacks the page section or note")
-    print("PASS: the Mosaico page is the recorded small loader over the floating mosaico-page@1 (1.6.73 at release), declares exactly its 75 tools, carries no server-only text or keys, and its Claude-only skill installs one copy per person at one link.")
+    check("## The Mosaico page (Claude only)" in readme and "### 0.11.0" in readme and "### 0.16.6" in readme and "does not get the page or the skill" in flat(readme), "the README lacks the page section or note")
+    print("PASS: the Mosaico page is the recorded small loader over the floating mosaico-page@1 (1.6.73 at release), declares exactly its 73 tools, carries no server-only text or keys, and its Claude-only skill installs one copy per person at one link.")
 
 
 if __name__ == "__main__":
