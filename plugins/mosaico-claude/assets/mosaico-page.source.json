@@ -12,8 +12,8 @@
     },
     "mosaico-page.capabilities.json": {
       "source": "features/core-shell/artifacts/dist/mosaico.capabilities.json",
-      "sha256": "e9333f3db72162bf69e0c32d73e99053e5b7050aa08dfff10861634d63527ff5",
-      "bytes": 2626
+      "sha256": "7390fde4f1f4895168555463ec6caff45531c63456869c54d2c759fcdb8429a9",
+      "bytes": 2764
     }
   },
   "note": "Capabilities list 75 tools: adds get_shared_pages_view, shared_page_create, shared_page_issue_key, shared_page_revoke_key. Loader unchanged. jsDelivr resolves mosaico-page@1 to 1.6.73."
