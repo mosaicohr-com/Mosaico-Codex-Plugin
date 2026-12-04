@@ -1,8 +1,8 @@
 {
   "repository": "mosaicohr-com/mosaico",
   "branch": "main-v2",
-  "commit": "64ebb4f6fd2087fe69c8cfad8cae9f0eab732d43",
-  "release": "20261204a",
+  "commit": "e704b546e2be3a3a154195ff28b7c66e1ecfc437",
+  "release": "20261204b",
   "date": "2026-12-04",
   "files": {
     "mosaico-page.html": {
@@ -12,9 +12,9 @@
     },
     "mosaico-page.capabilities.json": {
       "source": "features/core-shell/artifacts/dist/mosaico.capabilities.json",
-      "sha256": "7390fde4f1f4895168555463ec6caff45531c63456869c54d2c759fcdb8429a9",
-      "bytes": 2764
+      "sha256": "4aa55d5bb5d483cf594b12a0153e7586aff15f7d67398571d0e55abb45801b33",
+      "bytes": 2693
     }
   },
-  "note": "Capabilities list 75 tools: adds get_shared_pages_view, shared_page_create, shared_page_issue_key, shared_page_revoke_key. Loader unchanged. jsDelivr resolves mosaico-page@1 to 1.6.73."
+  "note": "Shared pages: demo.mosaico.one now uses a Name+Key login; shared_page_issue_key and shared_page_revoke_key removed. 73 tools."
 }
